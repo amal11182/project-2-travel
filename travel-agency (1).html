@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Amal Travel — Discover the World</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <style>
+    :root {
+      --sky: #0a1628;
+      --ocean: #1a3a5c;
+      --aqua: #00b4d8;
+      --sand: #f2c478;
+      --coral: #ff6b6b;
+      --mist: #e8f4f8;
+      --slate: #8da3b5;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--sky); color: var(--mist); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+    /* NAVBAR */
+    .navbar { background: transparent; padding: 1.5rem 0; position: fixed; width: 100%; z-index: 999; transition: background 0.4s, padding 0.4s; }
+    .navbar.scrolled { background: rgba(10,22,40,0.97); padding: 0.9rem 0; backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0,180,216,0.15); }
+    .navbar-brand { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: #fff !important; letter-spacing: 0.03em; }
+    .navbar-brand span { color: var(--aqua); font-style: italic; }
+    .nav-link { color: rgba(232,244,248,0.8) !important; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.4rem 1rem !important; transition: color 0.3s; font-weight: 400; }
+    .nav-link:hover { color: var(--sand) !important; }
+    .navbar-toggler { border-color: var(--aqua); }
+    .navbar-toggler-icon { filter: invert(1); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, rgba(10,22,40,0.6) 0%, rgba(10,22,40,0.3) 50%, rgba(10,22,40,0.7) 100%),
+        url('https://images.unsplash.com/photo-1506197603052-3cc9c3a201bd?w=1800&q=80') center/cover no-repeat;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      position: relative;
+    }
+    .hero::after { content:''; position:absolute; bottom:0; left:0; right:0; height:150px; background: linear-gradient(to bottom, transparent, var(--sky)); }
+    .hero-content { position: relative; z-index: 1; max-width: 800px; padding: 0 1rem; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(0,180,216,0.15); border: 1px solid rgba(0,180,216,0.3); border-radius: 50px; padding: 0.4rem 1.2rem; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--aqua); margin-bottom: 1.5rem; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 8vw, 6.5rem); font-weight: 700; line-height: 1; color: #fff; margin-bottom: 1.2rem; }
+    .hero h1 em { color: var(--sand); display: block; font-style: italic; font-weight: 400; font-size: 0.65em; }
+    .hero p { font-size: 1.05rem; color: rgba(232,244,248,0.8); max-width: 500px; margin: 0 auto 2.5rem; line-height: 1.75; }
+    .btn-aqua { background: var(--aqua); border: none; color: var(--sky); padding: 0.9rem 2.4rem; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; border-radius: 50px; transition: all 0.3s; }
+    .btn-aqua:hover { background: var(--sand); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,180,216,0.3); }
+    .btn-outline-light-custom { border: 1px solid rgba(255,255,255,0.4); color: #fff; padding: 0.9rem 2.4rem; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; border-radius: 50px; background: transparent; transition: all 0.3s; }
+    .btn-outline-light-custom:hover { background: rgba(255,255,255,0.1); color: #fff; border-color: #fff; }
+    .hero-scroll { position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.4rem; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--slate); }
+    .scroll-dot { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--aqua), transparent); }
+
+    /* SECTION COMMON */
+    section { padding: 100px 0; }
+    .section-badge { display: inline-block; font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--aqua); margin-bottom: 0.8rem; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; color: #fff; line-height: 1.15; }
+    .section-title em { color: var(--sand); font-style: italic; }
+
+    /* DESTINATIONS */
+    .dest-section { background: #0d1f38; }
+    .dest-card { background: #0f2540; border: 1px solid rgba(0,180,216,0.1); border-radius: 16px; overflow: hidden; transition: transform 0.35s, box-shadow 0.35s; height: 100%; }
+    .dest-card:hover { transform: translateY(-10px); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+    .dest-card img { width: 100%; height: 220px; object-fit: cover; transition: transform 0.5s; }
+    .dest-card:hover img { transform: scale(1.05); }
+    .dest-card-body { padding: 1.4rem; }
+    .dest-card-body .badge-loc { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; background: rgba(0,180,216,0.12); color: var(--aqua); border-radius: 50px; padding: 0.25rem 0.75rem; display: inline-block; margin-bottom: 0.7rem; }
+    .dest-card-body h5 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: #fff; margin-bottom: 0.6rem; font-weight: 400; }
+    .dest-card-body p { font-size: 0.88rem; color: var(--slate); line-height: 1.7; margin-bottom: 1.2rem; }
+    .btn-learn { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--aqua); text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; transition: gap 0.3s; font-weight: 500; background: none; border: none; padding: 0; cursor: pointer; }
+    .btn-learn:hover { gap: 0.8rem; color: var(--sand); }
+
+    /* TOURS ACCORDION */
+    .tours-section { background: var(--sky); }
+    .accordion-item { background: #0d1f38; border: 1px solid rgba(0,180,216,0.1) !important; border-radius: 12px !important; margin-bottom: 1rem; overflow: hidden; }
+    .accordion-button { background: #0d1f38; color: #fff; font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 500; padding: 1.3rem 1.5rem; }
+    .accordion-button:not(.collapsed) { background: #102945; color: var(--sand); box-shadow: none; }
+    .accordion-button::after { filter: invert(1); }
+    .accordion-button:focus { box-shadow: none; }
+    .accordion-body { background: #102945; color: var(--slate); font-size: 0.9rem; line-height: 1.75; padding: 1.2rem 1.5rem 1.5rem; }
+    .accordion-body a { color: var(--aqua); text-decoration: none; font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.8rem; transition: color 0.3s; }
+    .accordion-body a:hover { color: var(--sand); }
+    .tour-meta { display: flex; gap: 1.5rem; margin-bottom: 0.8rem; flex-wrap: wrap; }
+    .tour-meta span { font-size: 0.78rem; color: var(--aqua); display: flex; align-items: center; gap: 0.3rem; }
+
+    /* CONTACT */
+    .contact-section { background: #0d1f38; }
+    .contact-card { background: #0a1628; border: 1px solid rgba(0,180,216,0.12); border-radius: 20px; padding: 3rem; }
+    .form-label { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--slate); margin-bottom: 0.5rem; }
+    .form-control, .form-select { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); color: var(--mist); border-radius: 8px; padding: 0.8rem 1rem; font-size: 0.9rem; transition: border-color 0.3s; }
+    .form-control:focus, .form-select:focus { background: rgba(255,255,255,0.07); border-color: var(--aqua); box-shadow: 0 0 0 3px rgba(0,180,216,0.1); color: var(--mist); }
+    .form-control::placeholder { color: var(--slate); opacity: 0.6; }
+    .form-select { color: var(--slate); }
+    .form-select option { background: var(--sky); }
+    textarea.form-control { resize: none; }
+
+    /* FOOTER */
+    footer { background: #050e1a; padding: 3.5rem 0 2rem; border-top: 1px solid rgba(0,180,216,0.1); }
+    .footer-brand { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: #fff; }
+    .footer-brand span { color: var(--aqua); font-style: italic; }
+    .footer-desc { font-size: 0.85rem; color: var(--slate); margin-top: 0.5rem; max-width: 260px; line-height: 1.7; }
+    .footer-links h6 { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--aqua); margin-bottom: 1rem; }
+    .footer-links a { display: block; color: var(--slate); text-decoration: none; font-size: 0.88rem; margin-bottom: 0.5rem; transition: color 0.3s; }
+    .footer-links a:hover { color: #fff; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); margin-top: 2.5rem; padding-top: 1.5rem; }
+    .footer-copy { font-size: 0.78rem; color: var(--slate); }
+    .social-icons a { color: var(--slate); font-size: 1.1rem; margin-left: 1rem; transition: color 0.3s; text-decoration: none; }
+    .social-icons a:hover { color: var(--aqua); }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="#">Amal<span>Travel</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav gap-1">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#destinations">Destinations</a></li>
+        <li class="nav-item"><a class="nav-link" href="#tours">Tours</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-badge"><i class="bi bi-compass"></i> Curated Travel Experiences</div>
+    <h1>
+      The world is
+      <em>waiting for you</em>
+    </h1>
+    <p>Handcrafted journeys to the world's most extraordinary places — designed around the way you travel.</p>
+    <div class="d-flex gap-3 justify-content-center flex-wrap">
+      <a href="#destinations" class="btn btn-aqua">Explore Destinations</a>
+      <a href="#tours" class="btn btn-outline-light-custom">View Tour Packages</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-dot"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- DESTINATIONS SECTION -->
+<section class="dest-section" id="destinations">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-badge">Explore the Globe</span>
+      <h2 class="section-title">Top <em>Destinations</em></h2>
+      <p class="mt-3" style="color:var(--slate);max-width:480px;margin:0.8rem auto 0;font-size:0.9rem;line-height:1.7;">From ancient wonders to pristine coastlines, discover places that will stay with you forever.</p>
+    </div>
+    <div class="row g-4">
+      <!-- Destination 1 -->
+      <div class="col-md-4 d-flex">
+        <div class="dest-card w-100">
+          <div style="overflow:hidden">
+            <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=600&q=80" alt="Santorini">
+          </div>
+          <div class="dest-card-body">
+            <span class="badge-loc">Greece · Europe</span>
+            <h5>Santorini Sunsets</h5>
+            <p>Cliffside villages cascading to the sea, volcanic beaches, and the legendary blue-domed chapels of Oia at golden hour.</p>
+            <button class="btn-learn">Learn More <i class="bi bi-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+      <!-- Destination 2 -->
+      <div class="col-md-4 d-flex">
+        <div class="dest-card w-100">
+          <div style="overflow:hidden">
+            <img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600&q=80" alt="Bali">
+          </div>
+          <div class="dest-card-body">
+            <span class="badge-loc">Indonesia · Asia</span>
+            <h5>Bali's Sacred Rice Terraces</h5>
+            <p>Emerald terraced fields, ancient temples draped in incense, and a spiritual energy that slows time to a stillness.</p>
+            <button class="btn-learn">Learn More <i class="bi bi-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+      <!-- Destination 3 -->
+      <div class="col-md-4 d-flex">
+        <div class="dest-card w-100">
+          <div style="overflow:hidden">
+            <img src="https://images.unsplash.com/photo-1505832018823-50331d70d237?w=600&q=80" alt="Patagonia">
+          </div>
+          <div class="dest-card-body">
+            <span class="badge-loc">Argentina · South America</span>
+            <h5>Patagonia's Wild Frontier</h5>
+            <p>Jagged granite spires, glacial lakes of impossible blue, and the raw, windswept end of the earth calling to the bold.</p>
+            <button class="btn-learn">Learn More <i class="bi bi-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOURS ACCORDION -->
+<section class="tours-section" id="tours">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-4 mb-4 mb-lg-0">
+        <span class="section-badge">Tour Packages</span>
+        <h2 class="section-title">Choose your <em>adventure</em></h2>
+        <p class="mt-3" style="color:var(--slate);font-size:0.9rem;line-height:1.8;">Every tour is designed by our expert travel curators — each one a complete experience, not just a trip.</p>
+        <a href="#contact" class="btn btn-aqua mt-4">Book a Consultation</a>
+      </div>
+      <div class="col-lg-8">
+        <div class="accordion" id="toursAccordion">
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#tour1">
+                <i class="bi bi-sun me-2" style="color:var(--sand)"></i> Mediterranean Odyssey — 14 Days
+              </button>
+            </h2>
+            <div id="tour1" class="collapse show" data-bs-parent="#toursAccordion">
+              <div class="accordion-body">
+                <div class="tour-meta">
+                  <span><i class="bi bi-calendar3"></i> 14 Days</span>
+                  <span><i class="bi bi-people"></i> Max 12 Guests</span>
+                  <span><i class="bi bi-currency-dollar"></i> From $4,200/person</span>
+                </div>
+                Sail through the azure waters of the Mediterranean visiting Athens, Santorini, Dubrovnik, and the Amalfi Coast. All meals, boutique hotel stays, and private guided tours included. A journey through history, food, and light unlike any other.
+                <br><a href="#contact">View Details <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#tour2">
+                <i class="bi bi-tree me-2" style="color:var(--aqua)"></i> Bali & Java Deep Immersion — 10 Days
+              </button>
+            </h2>
+            <div id="tour2" class="collapse" data-bs-parent="#toursAccordion">
+              <div class="accordion-body">
+                <div class="tour-meta">
+                  <span><i class="bi bi-calendar3"></i> 10 Days</span>
+                  <span><i class="bi bi-people"></i> Max 8 Guests</span>
+                  <span><i class="bi bi-currency-dollar"></i> From $3,100/person</span>
+                </div>
+                Begin in Ubud for yoga retreats and rice terrace treks, then descend to Seminyak for coastal luxury. Cross to Java to witness the volcanic sunrise over Borobudur — a sight that redefines perspective. Private villas, cooking classes, and spiritual ceremonies await.
+                <br><a href="#contact">View Details <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#tour3">
+                <i class="bi bi-snow me-2" style="color:var(--coral)"></i> Patagonia Explorer — 12 Days
+              </button>
+            </h2>
+            <div id="tour3" class="collapse" data-bs-parent="#toursAccordion">
+              <div class="accordion-body">
+                <div class="tour-meta">
+                  <span><i class="bi bi-calendar3"></i> 12 Days</span>
+                  <span><i class="bi bi-people"></i> Max 10 Guests</span>
+                  <span><i class="bi bi-currency-dollar"></i> From $5,600/person</span>
+                </div>
+                Trek through Torres del Paine, kayak beside the Perito Moreno Glacier, and camp under skies unpolluted by light. Led by expert naturalists, this expedition combines wild adventure with eco-lodge comfort at the southern tip of South America.
+                <br><a href="#contact">View Details <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#tour4">
+                <i class="bi bi-camera me-2" style="color:var(--sand)"></i> Japan: Ancient & Modern — 11 Days
+              </button>
+            </h2>
+            <div id="tour4" class="collapse" data-bs-parent="#toursAccordion">
+              <div class="accordion-body">
+                <div class="tour-meta">
+                  <span><i class="bi bi-calendar3"></i> 11 Days</span>
+                  <span><i class="bi bi-people"></i> Max 10 Guests</span>
+                  <span><i class="bi bi-currency-dollar"></i> From $4,800/person</span>
+                </div>
+                From the neon fever of Tokyo to the lantern-lit temples of Kyoto, this journey captures Japan's extraordinary duality. Stay in ryokans, experience a tea ceremony, walk the Nakasendo trail, and eat your way through markets that redefine what food can be.
+                <br><a href="#contact">View Details <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-badge">Start Your Journey</span>
+      <h2 class="section-title">Let's plan your <em>escape</em></h2>
+      <p class="mt-3" style="color:var(--slate);max-width:440px;margin:0.8rem auto 0;font-size:0.9rem;line-height:1.7;">Tell us where you dream of going — we'll build the perfect journey around you.</p>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="contact-card">
+          <form>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-control" placeholder="Alex Johnson">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-control" placeholder="alex@example.com">
+              </div>
+              <div class="col-12">
+                <label class="form-label">Destination of Interest</label>
+                <select class="form-select">
+                  <option value="" disabled selected>Select a destination...</option>
+                  <option>Mediterranean Odyssey</option>
+                  <option>Bali & Java</option>
+                  <option>Patagonia</option>
+                  <option>Japan</option>
+                  <option>Other / Custom Trip</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Preferred Travel Dates</label>
+                <input type="date" class="form-control">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Number of Travelers</label>
+                <input type="number" class="form-control" placeholder="2" min="1">
+              </div>
+              <div class="col-12">
+                <label class="form-label">Your Message</label>
+                <textarea class="form-control" rows="4" placeholder="Tell us about your dream trip, preferences, or any special requirements..."></textarea>
+              </div>
+              <div class="col-12 mt-2">
+                <button type="submit" class="btn btn-aqua w-100" style="border-radius:8px;padding:1rem;">Send Enquiry</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="footer-brand">Amal<span>Travel</span></div>
+        <p class="footer-desc">Crafting extraordinary journeys to the world's most remarkable destinations since 2010.</p>
+      </div>
+      <div class="col-6 col-md-2 footer-links">
+        <h6>Explore</h6>
+        <a href="#destinations">Destinations</a>
+        <a href="#tours">Tour Packages</a>
+        <a href="#contact">Contact Us</a>
+        <a href="#">Blog</a>
+      </div>
+      <div class="col-6 col-md-2 footer-links">
+        <h6>Company</h6>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+        <a href="#">Partners</a>
+      </div>
+      <div class="col-md-4 footer-links">
+        <h6>Contact</h6>
+        <a href="#"><i class="bi bi-geo-alt me-1"></i> 88 Wanderer Ave, San Francisco, CA</a>
+        <a href="tel:+14155550134"><i class="bi bi-telephone me-1"></i> +1 (415) 555-0134</a>
+        <a href="mailto:hello@amaltravel.com"><i class="bi bi-envelope me-1"></i> hello@amaltravel.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom d-flex justify-content-between align-items-center flex-wrap gap-3">
+      <p class="footer-copy">© 2026 Amal Travel. All rights reserved.</p>
+      <div class="social-icons">
+        <a href="#"><i class="bi bi-instagram"></i></a>
+        <a href="#"><i class="bi bi-facebook"></i></a>
+        <a href="#"><i class="bi bi-twitter-x"></i></a>
+        <a href="#"><i class="bi bi-youtube"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+</script>
+</body>
+</html>
